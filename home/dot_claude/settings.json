@@ -11,7 +11,17 @@
     "padding": 0,
     "refreshInterval": 10
   },
-  "extraKnownMarketplaces": {},
+  "enabledPlugins": {
+    "humanizer@humanizer": true
+  },
+  "extraKnownMarketplaces": {
+    "humanizer": {
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer"
+      }
+    }
+  },
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "agentPushNotifEnabled": true,
