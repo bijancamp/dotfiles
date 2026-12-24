@@ -57,7 +57,7 @@ Assumes an Apple Silicon Mac using the default shell, zsh.
    ```
 
 On work Macs, Git uses the work identity and GitHub account by default, and the personal ones for
-repos under `~/Repos/gh/bijancamp/`. If a clone picks the wrong account, put the username in the URL:
+repos under `~/Repos/GH/bijancamp/`. If a clone picks the wrong account, put the username in the URL:
 `https://bijancamp@github.com/...`.
 
 Machine-local additions go in `~/.zsh_aliases_additional` and `~/.zshrc_local_end`.
