@@ -1,14 +1,10 @@
 {
   "env": {
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "CLAUDE_CODE_NO_FLICKER": "1",
-    "CLAUDE_CODE_USE_POWERSHELL_TOOL": "1",
-    "ENABLE_TOOL_SEARCH": "true"
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   },
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "opus",
   "statusLine": {
     "type": "command",
     "command": "ccstatusline",
@@ -16,16 +12,6 @@
     "refreshInterval": 10
   },
   "extraKnownMarketplaces": {},
-  "alwaysThinkingEnabled": true,
-  "effortLevel": "xhigh",
-  "modelSettings": {
-    "claude-fable-5-1": {
-      "effortLevel": "xhigh"
-    },
-    "claude-opus-5-5": {
-      "effortLevel": "xhigh"
-    }
-  },
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "agentPushNotifEnabled": true,
