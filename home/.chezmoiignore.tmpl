@@ -1,6 +1,16 @@
-{{ if ne .chezmoi.os "linux" }}
+{{ if eq .chezmoi.os "windows" }}
 .config/lazygit
 .hushlogin
+{{ end }}
+
+{{ if eq .chezmoi.os "darwin" }}
+.bash_profile
+.bashrc
+.inputrc
+{{ else }}
+.zprofile
+.zshrc
+Library
 {{ end }}
 
 {{ if ne .chezmoi.os "windows" }}

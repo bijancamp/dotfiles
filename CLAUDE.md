@@ -25,7 +25,8 @@ chezmoi derives each target path and its attributes from the source filename:
 - `*.tmpl` → rendered as a Go text/template, suffix stripped (`dot_gitconfig.tmpl` → `~/.gitconfig`)
 - `empty_dot_hushlogin` → `~/.hushlogin`, kept even though zero-length (`empty_` permits empty files)
 - `AppData/...` mirrors the Windows `%LOCALAPPDATA%`/`%APPDATA%` tree verbatim (Windows Terminal, VS Code, lazygit, TouchCursor)
-- `.chezmoitemplates/` holds shared partials included via `{{ template "name" . }}` (used by the lazygit configs)
+- `private_Library/private_Application Support/...` mirrors `~/Library/Application Support` on macOS (VS Code); `private_` keeps the directories at mode 0700
+- `.chezmoitemplates/` holds shared partials included via `{{ template "name" . }}` (used by the lazygit configs, the VS Code settings, and the shell config shared by Bash and zsh)
 
 Renaming a source file relocates where it lands. Never rename without understanding the mapping.
 
@@ -41,17 +42,17 @@ machine's local chezmoi config:
 
 The same source tree therefore renders very differently per machine. `dot_gitconfig.tmpl`
 is the clearest example: it selects entirely different `user`/`credential`/`includeIf`
-blocks for Windows-personal vs Windows-work vs Linux-native/WSL vs dev-container, keyed
+blocks for Windows-personal vs Windows-work vs Linux-native/WSL vs dev-container vs macOS, keyed
 on these variables.
 
 ## Secrets — never inline them
 
 Secret values are pulled at render time from the OS keyring via the `keyring` template
 function (`keyring "<service>" "<user>"`):
-- `keyring "vscode" "local-settings"` — appends private VS Code settings as trailing JSON (work machines)
+- `keyring "vscode" "local-settings"` — appends private VS Code settings as trailing JSON (Windows and macOS; a missing item aborts apply)
 - `keyring "git" ...` — work gitconfig `includeIf` path conditions
 - `keyring "ado" ...` / `keyring "wt" ...` — Azure DevOps org name (used in the container init MCP setup) and the starting directory for Claude Code agents view in Windows Terminal
-- `keyring "company" "name"` — company name for the work shell-prompt context segment; unlike the others it is read at shell startup in `dot_bashrc.tmpl` via `chezmoi secret keyring get --service=company --user=name ... || true` (only on `work` hosts), so a missing item degrades to empty (→ `Unknown`) rather than aborting apply
+- `keyring "company" "name"` — company name for the work shell-prompt context segment; unlike the others it is read at shell startup in `dot_bashrc.tmpl` and `dot_zshrc.tmpl` via `chezmoi secret keyring get --service=company --user=name ... || true` (only on `work` hosts), so a missing item degrades to empty (→ `Unknown`) rather than aborting apply
 
 Set one with e.g. `chezmoi secret keyring set --service vscode --user local-settings`.
 Separately, `home/.chezmoiexternal.toml` clones a private repo (`secretfiles`) into
@@ -61,9 +62,11 @@ keyring or `.secretfiles` is intentionally out-of-band — do not commit it here
 ## File inclusion is OS/host-gated
 
 `home/.chezmoiignore.tmpl` excludes files per environment: Windows-only files (`AppData`,
-`.claude/settings.json`, `.config/ccstatusline/...`, `.minttyrc`, `.gitconfig-windows`)
-are ignored on non-Windows; lazygit config and `.hushlogin` are ignored off Linux; and
-`.gitconfig-user-personal-signing` is ignored on every host except `DESKTOP-DIGAGVV`. If
+`.minttyrc`, `.gitconfig-windows`) are ignored on non-Windows; `.config/lazygit` and
+`.hushlogin` are ignored on Windows; the Bash files and `.inputrc` are ignored on macOS;
+`.zshrc`, `.zprofile`, and `Library` are ignored everywhere but macOS; and
+`.gitconfig-user-personal-signing` is ignored except on `DESKTOP-DIGAGVV` and Windows work
+machines (where repos opt in via the unmanaged `~/.gitconfig-user-local`). If
 a file you expect isn't applying, check this file first.
 
 ## Common commands
@@ -83,20 +86,28 @@ chezmoi init --apply --promptChoice="Host type=container" --promptChoice="Host p
 
 **Editing-workflow caveat:** editing a source file under `home/` does **not** change the
 live config until you `chezmoi apply`. To check template output without applying, use
-`chezmoi cat <target>` or `chezmoi execute-template`. The managed `.bashrc` provides
+`chezmoi cat <target>` or `chezmoi execute-template`. The managed shell config provides
 wrapper aliases that apply-and-reload in one step: `cha` (apply), `chd` (diff), `che`
-(edit), `chia` (init --apply), `chu` (update); each re-sources `~/.bashrc` afterward.
+(edit), `chia` (init --apply), `chu` (update); each re-sources `~/.bashrc` (`~/.zshrc` on
+macOS) afterward.
 
-## Shell environment (`home/dot_bashrc.tmpl`)
+## Shell environment
 
-`~/.bash_profile` simply sources `~/.bashrc`. The bashrc is the largest template and the
-primary place shell behavior is defined: a git-aware colored prompt whose context segment
+Bash is used on Windows and Linux (`home/dot_bashrc.tmpl`), and zsh on macOS
+(`home/dot_zshrc.tmpl`, plus `home/dot_zprofile` for Homebrew). Both include
+`home/.chezmoitemplates/shell_common.sh`, which holds the PATH setup, aliases, chezmoi
+wrappers, and `cl`. Put anything portable there, and make sure it works in both shells; it
+receives a `.shell` value (`bash` or `zsh`) for the few places they differ. Prompt,
+completion, key bindings, and shell integrations are defined separately in each rc file.
+
+`~/.bash_profile` simply sources `~/.bashrc`. Between the bashrc and the shared partial, Bash gets: a git-aware colored prompt whose context segment
 is computed from `.host.purpose` (and, on work hosts, the `keyring "company" "name"` value), a large family of `g*` git aliases (run `g?`
 for a formatted, colorized listing), the chezmoi apply-and-reload wrapper functions, and
 OS/purpose-gated sections — Windows work machines get `build`/`rebuild` MSBuild helpers
 (`build_closest` walks up to the nearest buildable dir), and the `container` branch's
 `chezmoi-init-for-containers` installs Claude Code MCP servers. It also sources
-`~/.bash_aliases_additional`, which is **not** managed by chezmoi (machine-local additions).
+`~/.bash_aliases_additional`, which is **not** managed by chezmoi (machine-local additions). The
+zsh equivalents are `~/.zsh_aliases_additional` and `~/.zshrc_local_end`.
 
 ## Dev containers
 

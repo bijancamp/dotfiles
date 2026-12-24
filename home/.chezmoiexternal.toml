@@ -1,3 +1,4 @@
 [".secretfiles"]
     type = "git-repo"
-    url = "https://github.com/bijancamp/secretfiles.git"
+    # The username selects the personal GitHub account on machines that also have a work one
+    url = "https://bijancamp@github.com/bijancamp/secretfiles.git"

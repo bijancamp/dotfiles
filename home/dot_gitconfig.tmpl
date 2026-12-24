@@ -33,6 +33,20 @@
 	keepBackup = false
 
 
+{{ if eq .host.purpose "work" }}
+
+######################
+# Work Configuration #
+######################
+
+# Work identity by default on every OS. Must stay above the OS-specific sections, whose
+# personal includes override it.
+[include]
+	path = .secretfiles/work/gitconfig-user-work
+
+{{ end }}
+
+
 {{ if eq .chezmoi.os "windows" }}
 
 ##################################
@@ -52,9 +66,7 @@
 {{ else if eq .host.purpose "work" }}
 
 # Windows - Work Machine
-# Use work-specific config by default except for GH repos
-[include]
-	path = .gitconfig-user-work
+# Repos that need a different identity opt in through this unmanaged file
 [include]
 	path = .gitconfig-user-local
 
@@ -95,9 +107,7 @@
 {{ else if eq .host.purpose "work" }}
 
 # Linux - Either Native or WSL - Work Use
-# Use work-specific config by default except for gh repos
-[include]
-	path = .secretfiles/work/gitconfig-user-work
+# Use personal config for personal GH repos
 [includeIf "gitdir:~/repos/gh/bijancamp/"]
 	path = .gitconfig-user-personal
 
@@ -125,13 +135,39 @@
 [include]
 	path = .gitconfig-user-personal
 
+{{ end }}
+{{ end }}
+{{ end }}
+
+
+{{ if eq .chezmoi.os "darwin" }}
+
+################################
+# macOS-Specific Configuration #
+################################
+
+# macOS - All Machines
+[core]
+	autocrlf = input
+
+# The empty helper clears the system default (osxkeychain)
+[credential]
+	helper =
+	helper = manager
+
+{{ if eq .host.purpose "personal" }}
+
+# macOS - Personal Use
+[include]
+	path = .gitconfig-user-personal
+
 {{ else if eq .host.purpose "work" }}
 
-# Dev Containers - Work Use
-[include]
-	path = .secretfiles/work/gitconfig-user-work
+# macOS - Work Use
+# Use personal config for personal GH repos
+[includeIf "gitdir:~/repos/gh/bijancamp/"]
+	path = .gitconfig-user-personal
 
-{{ end }}
 {{ end }}
 {{ end }}
 

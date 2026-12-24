@@ -14,7 +14,7 @@ every machine, branched on a handful of variables and topped up with out-of-band
 The following variables are used in generating appropriate configurations for different environments and contexts:
 - **Host type (`.host.type`)**: `native`, `wsl`, or `container` (for dev containers and possibly other containerized environments)
 - **Host purpose (`.host.purpose`)**: `personal`, `work`, or `unknown`
-- **Operating system (`.chezmoi.os`)**: Windows-specific settings when applicable
+- **Operating system (`.chezmoi.os`)**: OS-specific settings, including the shell (zsh on macOS, Bash everywhere else)
 - **Hostname (`.chezmoi.hostname`)**: Special handling for specific machines (e.g., personal desktop with Git signing keys)
 
 ## Private VS Code Settings
@@ -31,7 +31,36 @@ chezmoi secret keyring set --service "vscode" --user="local-settings"
 "setting1": value1, "setting2": value2
 ```
 
-These settings are automatically appended to your VS Code `settings.json` on any Windows host.
+These settings are automatically appended to your VS Code `settings.json` on any Windows or macOS host. The entry must exist before you apply, or `chezmoi apply` will fail.
+
+## macOS Setup
+
+Assumes an Apple Silicon Mac using the default shell, zsh.
+
+1. Install [Homebrew](https://brew.sh), then the tools these dotfiles expect:
+   ```bash
+   eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+   brew install chezmoi lazygit git-delta
+   brew install --cask visual-studio-code git-credential-manager
+   ```
+   Claude Code's status line also needs `ccstatusline` and a [Nerd Font](https://www.nerdfonts.com/).
+2. Store the secrets in the Keychain. The company name is only used in the prompt on work machines:
+   ```bash
+   chezmoi secret keyring set --service=vscode --user=local-settings
+   chezmoi secret keyring set --service=company --user=name
+   ```
+3. Initialize, review, and apply. Choose `native` as the host type:
+   ```bash
+   chezmoi init bijancamp/dotfiles
+   chezmoi diff
+   chezmoi apply -v
+   ```
+
+On work Macs, Git uses the work identity and GitHub account by default, and the personal ones for
+repos under `~/repos/gh/bijancamp/`. If a clone picks the wrong account, put the username in the URL:
+`https://bijancamp@github.com/...`.
+
+Machine-local additions go in `~/.zsh_aliases_additional` and `~/.zshrc_local_end`.
 
 ## Dev Container Setup
 

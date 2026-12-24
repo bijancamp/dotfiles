@@ -7,5 +7,7 @@
         "dot_bash_profile*": "shellscript",
         "dot_bashrc*": "shellscript",
         "dot_gitconfig*": "properties",
+        "dot_zprofile*": "shellscript",
+        "dot_zshrc*": "shellscript",
     }
 }

@@ -1,0 +1,103 @@
+# macOS only (see .chezmoiignore.tmpl). The Bash equivalent is dot_bashrc.tmpl.
+
+
+############
+## Prompt ##
+############
+
+{{ if eq .host.purpose "work" -}}
+COMPANY="$(chezmoi secret keyring get --service=company --user=name 2>/dev/null || true)"
+PROMPT_CONTEXT="${COMPANY:-Unknown}"
+{{ else if eq .host.purpose "personal" -}}
+PROMPT_CONTEXT="Home"
+{{ else -}}
+PROMPT_CONTEXT="Unknown"
+{{ end -}}
+PROMPT_USER="Bijan"
+WINDOW_TITLE="Zsh"
+
+# Ensure __git_ps1 is loaded for prompt
+if ! command -v __git_ps1 &> /dev/null; then
+  source ~/.git-prompt.sh
+fi
+
+setopt prompt_subst  # expand $(...) in the prompt each time it is drawn
+
+PROMPT=$'%{\e]0;'"${WINDOW_TITLE}"$'\a%}'
+PROMPT+="%B%F{green}${PROMPT_USER}%F{white}@%F{blue}${PROMPT_CONTEXT} %F{yellow}%~%b%F{white}"
+PROMPT+='${"$(__git_ps1)"//\%/%%}'  # escape any % in the branch name
+PROMPT+=$'%f\n$ '
+
+
+# Environment variables, aliases, and functions shared with Bash
+{{ template "shell_common.sh" (merge (dict "shell" "zsh") .) }}
+
+# Makes lazygit read ~/.config/lazygit instead of ~/Library/Application Support/lazygit
+export XDG_CONFIG_HOME="$HOME/.config"
+
+
+########################
+## Shell Integrations ##
+########################
+
+# fnm shell setup
+if command -v fnm &> /dev/null; then
+  eval "$(fnm env --use-on-cd --shell zsh)"
+fi
+
+
+#############
+## History ##
+#############
+
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt inc_append_history  # save each command as it is run, not when the shell exits
+setopt hist_ignore_dups
+
+
+##############################
+## Completion & Keybindings ##
+##############################
+
+# -i skips directories that other users can write to, instead of prompting about them.
+# If Homebrew completions are missing, run `compaudit` to list those directories.
+autoload -Uz compinit && compinit -i
+
+# Case-insensitive matching
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
+# Emacs-style line editing, like Bash
+bindkey -e
+
+# Tab/Shift-Tab cycle through completions
+bindkey '^I' menu-complete
+bindkey '^[[Z' reverse-menu-complete
+
+# Ctrl-H deletes the previous word. Empty WORDCHARS makes words end at punctuation, like Bash.
+bindkey '^H' backward-kill-word
+WORDCHARS=''
+
+# Allow comments on the command line, like Bash
+setopt interactive_comments
+
+
+#############
+## Aliases ##
+#############
+
+alias ls="ls -G"
+alias grep="grep --color=auto"
+alias fgrep="fgrep --color=auto"
+alias egrep="egrep --color=auto"
+
+alias cdr="cd ~/repos"
+
+# Aliases not managed by chezmoi
+[[ -f ~/.zsh_aliases_additional ]] && source ~/.zsh_aliases_additional
+
+
+# Other configuration not managed by chezmoi. The "end" in the name communicates
+# that this is the final local configuration file to be sourced.
+[[ -f ~/.zshrc_local_end ]] && source ~/.zshrc_local_end

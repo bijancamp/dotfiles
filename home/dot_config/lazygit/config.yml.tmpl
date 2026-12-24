@@ -4,11 +4,11 @@ gui:
 
 {{ template "lazygit_config_global.yml" . }}
 
-{{ if (and (eq .chezmoi.os "linux") (ne .host.type "container")) }}
+{{ if ne .host.type "container" }}
+# Requires lazygit 0.68+; older versions call this "paging" or "pagers"
 git:
-  paging:
-    colorArg: always
-    pager: delta --dark --paging=never --side-by-side
+  diffRenderers:
+    - command: delta --dark --paging=never --side-by-side
 {{ end }}
 
 keybinding:
