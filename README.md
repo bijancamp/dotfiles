@@ -37,19 +37,19 @@ These settings are automatically appended to your VS Code `settings.json` on any
 
 Assumes an Apple Silicon Mac using the default shell, zsh.
 
-1. Install [Homebrew](https://brew.sh), then the tools these dotfiles expect:
+1. Install [Homebrew](https://brew.sh), then some tools these dotfiles expect:
    ```bash
    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
-   brew install chezmoi lazygit git-delta
-   brew install --cask visual-studio-code git-credential-manager
+   brew install chezmoi git-delta
+   brew install --cask git-credential-manager font-caskaydia-cove-nerd-font
    ```
-   Claude Code's status line also needs `ccstatusline` and a [Nerd Font](https://www.nerdfonts.com/).
-2. Store the secrets in the Keychain. The company name is only used in the prompt on work machines:
+2. Install VS Code, [lazygit](https://github.com/jesseduffield/lazygit/tree/master#installation), and `ccstatusline` for Claude Code's status line.
+3. Store the secrets in the Keychain. The company name is only used in the prompt on work machines:
    ```bash
    chezmoi secret keyring set --service=vscode --user=local-settings
    chezmoi secret keyring set --service=company --user=name
    ```
-3. Initialize, review, and apply. Choose `native` as the host type:
+4. Initialize, review, and apply. Choose `native` as the host type:
    ```bash
    chezmoi init bijancamp/dotfiles
    chezmoi diff
