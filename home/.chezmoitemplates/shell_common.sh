@@ -225,7 +225,7 @@ cl() {
   {{ if eq .chezmoi.os "windows" -}}
   claude_code_sandbox="{{ if eq .host.purpose "work" }}/r/dev/local/claude-code-sandbox{{ else }}/c/Repos/Local/claude-code-sandbox{{ end }}"
   {{ else if (eq .chezmoi.os "linux" "darwin") -}}
-  claude_code_sandbox="$HOME/repos/local/claude-code-sandbox"
+  claude_code_sandbox="$HOME/{{ if eq .chezmoi.os "darwin" }}Repos{{ else }}repos{{ end }}/local/claude-code-sandbox"
   {{ end -}}
 
   # Check if -p or --print was provided
