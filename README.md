@@ -70,7 +70,7 @@ kanata (`~/.config/kanata`) remaps individual keys, and Hammerspoon 2 (`~/.confi
 They need some settings that chezmoi doesn't manage:
 - **Hammerspoon 2 > Settings**: turn on "Launch at login". In the permissions tab, request Accessibility and Event Posting. macOS 27.3 and later list both under System Settings > Privacy & Security > System & App Protection Override. Reopen Hammerspoon 2 after allowing them.
 - **System Settings > Keyboard > Keyboard Shortcuts > Accessibility**: turn off "Invert colors" and "Contrast", which use the same keys as `MiniHyper-Option-8`, `,` and `.`.
-- **Beyond Compare > Install Command Line Tools**: needed by `MiniHyper-c`, which compares the last two copied texts. If macOS asks, also allow Hammerspoon 2 to paste from other apps, under System Settings > Privacy & Security.
+- **Beyond Compare > Install Command Line Tools**: needed by `MiniHyper-c`, which compares the last two copied texts. Also set "Open sessions in" to "A new window" in its Tabs settings, or comparisons may open in a background tab. If macOS asks, also allow Hammerspoon 2 to paste from other apps, under System Settings > Privacy & Security.
 - **Rex > Settings > Terminal > Keyboard**: make the Option key send Alt, so that `Option-f`, `Option-b` and `Option-d` work in the shell.
 
 After changing either config, check it with `kanata --check --cfg ~/.config/kanata/kanata.kbd`, or choose "Reload Config" from Hammerspoon's menu bar icon.

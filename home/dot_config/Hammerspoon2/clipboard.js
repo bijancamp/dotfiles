@@ -1,11 +1,6 @@
 // Comparing the last two copied texts in Beyond Compare, like its Clipboard Compare on Windows
 
-const { delay, openWindow, visibleWindows, waitFor } = require("./apps.js")
-const { MINIHYPER, runCommand } = require("./common.js")
-
-const BEYOND_COMPARE = "com.ScooterSoftware.BeyondCompare"
-const NEW_WINDOW = { menu: ["Session", "New Window"], shortcut: [["cmd"], "n"] }
-const NEXT_TAB = { menu: ["Window", "Select Next Tab"], shortcut: [["cmd", "shift"], "]"] }
+const { MINIHYPER } = require("./common.js")
 
 // Installed by Beyond Compare > Install Command Line Tools. Unlike bcompare, it waits until the
 // comparison is closed.
@@ -42,38 +37,6 @@ function writeTempFile(prefix, text) {
   return file
 }
 
-// Beyond Compare adds comparisons to the window used last, so focus one on this Space, restoring or
-// opening it if necessary
-async function prepareWindow() {
-  const app = hs.application.matchingBundleID(BEYOND_COMPARE)
-  if (!app) return  // bcomp opens it
-
-  let win = visibleWindows(BEYOND_COMPARE)[0]
-  if (!win) {
-    win = app.allWindows.find(w => w.isMinimized && w.spaces.some(space => space.isCurrent))
-    win?.unminimize()
-  }
-  if (!win) {
-    await openWindow(BEYOND_COMPARE, NEW_WINDOW)
-    return
-  }
-  win.focus()
-  await waitFor(() => hs.window.focusedWindow()?.id === win.id, 1)
-}
-
-// Beyond Compare sometimes opens a comparison in a background tab. Windows only have the title of
-// their selected tab, so go through the tabs until it shows up.
-async function selectTab(title, isOpen) {
-  await waitFor(() => visibleWindows(BEYOND_COMPARE).length > 0, 10)  // in case it's launching
-  await delay(0.5)
-  for (let i = 0; i < 20 && isOpen(); i++) {
-    if (visibleWindows(BEYOND_COMPARE).some(win => win.title?.includes(title))) return
-    const app = hs.application.matchingBundleID(BEYOND_COMPARE)
-    if (app) runCommand(app, NEXT_TAB)
-    await delay(0.2)
-  }
-}
-
 async function compare() {
   capture()  // in case the watcher hasn't noticed the last copy yet
   if (previous === null) {
@@ -81,19 +44,13 @@ async function compare() {
     return
   }
 
-  // The time tells this comparison's tab apart from earlier ones
-  const title = `Current (${new Date().toTimeString().slice(0, 8)})`
   const files = []
-  let isOpen = true
   try {
     files.push(writeTempFile("clipboard-previous", previous))
     files.push(writeTempFile("clipboard-current", current))
-    await prepareWindow()
-    const comparison = hs.task.runAsync(BCOMP, [
-      "-fv=Text Compare", "-title1=Previous", `-title2=${title}`, ...files.map(file => file.path),
+    await hs.task.runAsync(BCOMP, [
+      "-fv=Text Compare", "-title1=Previous", "-title2=Current", ...files.map(file => file.path),
     ])
-    selectTab(title, () => isOpen)
-    await comparison
   } catch (err) {
     // bcomp's exit code is below 100 if it worked, but only 0 if it has nothing to report, such as
     // differences
@@ -101,7 +58,6 @@ async function compare() {
     console.error(`Couldn't compare the clipboard: ${err.message}`)
     hs.ui.alert("Couldn't open Beyond Compare").duration(3).show()
   } finally {
-    isOpen = false
     files.forEach(file => file.remove())
   }
 }
