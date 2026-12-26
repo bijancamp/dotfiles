@@ -77,14 +77,7 @@ alias ga="git add"
 alias gaa="git add ."
 
 # Git: Commit
-alias gc="git commit"
-alias gca="git commit -a"
-alias gcm="git commit -m"
-alias gcam="git commit -a -m"
-alias gcA="git commit --amend"
-alias gcAa="git commit --amend -a"
-alias gcAm="git commit --amend -m"
-alias gcAam="git commit --amend -a -m"
+# (see the gc and gcA functions)
 
 # Git: Status, diffs & logs
 alias gs="git status"
@@ -235,7 +228,7 @@ print_aliases() {
 alias 'cd?'='print_aliases cd cd | less -R'
 alias 'ch?'='print_aliases ch chezmoi | less -R'
 alias 'cl?'='print_aliases cl claude "cl=claude # in the sandbox unless in a Git repo" | less -R'
-alias 'g?'='print_aliases g git | less -R'
+alias 'g?'='print_aliases g git "gc=git commit [message] # offers to stage everything if nothing is staged" "gcA=git commit --amend [message]" | less -R'
 
 
 ###############
@@ -270,6 +263,41 @@ chezmoi-edit-reload-shell-config() {
     if [[ -n "$target_abs_path" && -n "$rc_abs_path" && "$target_abs_path" == "$rc_abs_path" ]]; then
       source ~/.{{ .shell }}rc
     fi
+  fi
+}
+
+# Commits like VS Code does: if nothing is staged, offers to stage all changes first. Without a
+# message, Git opens the editor. Anything beyond a message is passed to git commit, without the offer.
+# Usage: gc [<message>] [<git commit option>...]
+gc() {
+  if (( $# == 0 )) || [[ $# -eq 1 && "$1" != -* ]]; then
+    if [[ -n "$(git status --porcelain 2>/dev/null)" ]] && git diff --cached --quiet 2>/dev/null; then
+      local reply
+      echo "There are no staged changes to commit."
+      printf "Would you like to stage all your changes and commit them directly? [Y/n] "
+      read -r reply || return 1
+      case "$reply" in
+        "" | [Yy] | [Yy][Ee][Ss]) git add --all || return ;;
+        *) return 1 ;;
+      esac
+    fi
+  fi
+
+  # A leading argument that isn't an option is the message
+  if [[ $# -gt 0 && "$1" != -* ]]; then
+    git commit -m "$@"
+  else
+    git commit "$@"
+  fi
+}
+
+# Amends the last commit. Without a message, Git opens the editor.
+# Usage: gcA [<message>] [<git commit option>...]
+gcA() {
+  if [[ $# -gt 0 && "$1" != -* ]]; then
+    git commit --amend -m "$@"
+  else
+    git commit --amend "$@"
   fi
 }
 
