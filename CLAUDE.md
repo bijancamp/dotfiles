@@ -116,7 +116,7 @@ zsh equivalents are `~/.zsh_aliases_additional` and `~/.zshrc_local_end`.
 These port the Windows setup (TouchCursor, PowerToys Keyboard Manager, and AutoHotkey) in two layers.
 `home/dot_config/kanata/kanata.kbd` remaps individual keys, including Left Ctrl to MiniHyper
 (Ctrl+Cmd). `home/dot_config/Hammerspoon2/` binds the hotkeys: `init.js` loads `navigation.js`,
-`apps.js`, and `windows.js`, which share `common.js`. Changing the modifier means changing both
+`apps.js`, `windows.js`, and `clipboard.js`, which share `common.js`. Changing the modifier means changing both
 layers.
 
 Hammerspoon **2** configs are JavaScript, and its API differs from the Lua-based Hammerspoon 1, so

@@ -13,5 +13,6 @@
 require("./navigation.js")
 require("./apps.js")
 require("./windows.js")
+require("./clipboard.js")
 
 hs.notify.show("Hammerspoon 2", "Config loaded successfully.")
