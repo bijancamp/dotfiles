@@ -53,7 +53,7 @@ function (`keyring "<service>" "<user>"`):
 - `keyring "git" ...` — work gitconfig `includeIf` path conditions
 - `keyring "ado" ...` / `keyring "wt" ...` — Azure DevOps org name (used in the container init MCP setup) and the starting directory for Claude Code agents view in Windows Terminal
 - `keyring "company" "name"` — company name for the work shell-prompt context segment; unlike the others it is read at shell startup in `dot_bashrc.tmpl` and `dot_zshrc.tmpl` via `chezmoi secret keyring get --service=company --user=name ... || true` (only on `work` hosts), so a missing item degrades to empty (→ `Unknown`) rather than aborting apply
-- `keyring "company" "email"` — work email that Espanso's `]e` and `]u` triggers expand to (macOS `work` hosts; a missing item aborts apply)
+- `keyring "company" "email"` — work email that Espanso's `email\` and `upn\` triggers expand to (macOS `work` hosts; a missing item aborts apply)
 
 Set one with e.g. `chezmoi secret keyring set --service vscode --user local-settings`.
 Separately, `home/.chezmoiexternal.toml` clones a private repo (`secretfiles`) into

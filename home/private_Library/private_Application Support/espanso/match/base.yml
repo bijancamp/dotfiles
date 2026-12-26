@@ -38,7 +38,7 @@ matches:
         params:
           format: "%Y.%m.%d"
 
-  # SQL. Only at the start of a word, because of words like "successful".
-  - trigger: "ssf"
+  # SQL
+  - trigger: 'ssf\'
     replace: "SELECT * FROM "
     left_word: true

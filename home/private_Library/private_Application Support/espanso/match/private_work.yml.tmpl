@@ -2,6 +2,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
 
 matches:
-  - triggers: ["]e", "]u"]
+  - triggers: ['email\', 'upn\']
     replace: {{ keyring "company" "email" | toJson }}
+    left_word: true
 {{ end -}}
