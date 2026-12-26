@@ -1,40 +1,43 @@
-# espanso match file
-
-# For a complete introduction, visit the official docs at: https://espanso.org/docs/
-
-# You can use this file to define the base matches (aka snippets)
-# that will be available in every application when using espanso.
-
-# Matches are substitution rules: when you type the "trigger" string
-# it gets replaced by the "replace" string.
-
 # yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
 
+# Matches for every machine. Those that need secrets are in work.yml, because chezmoi's template
+# syntax conflicts with Espanso's variables.
+
 matches:
-  # Simple text replacement
-  - trigger: ":espanso"
-    replace: "Hi there!"
-
-  # NOTE: espanso uses YAML to define matches, so pay attention to the indentation!
-
-  # But matches can also be dynamic:
-
-  # Print the current date
-  - trigger: ":date"
-    replace: "{{mydate}}"
+  # ISO dates and times
+  - trigger: "]d"
+    replace: "{{now}}"
     vars:
-      - name: mydate
+      - name: now
         type: date
         params:
-          format: "%m/%d/%Y"
+          format: "%Y-%m-%d"
 
-  # Print the output of a shell command
-  - trigger: ":shell"
-    replace: "{{output}}"
+  - trigger: "]-d"
+    replace: "{{now}}"
     vars:
-      - name: output
-        type: shell
+      - name: now
+        type: date
         params:
-          cmd: "echo 'Hello from your shell'"
+          format: "%Y-%m-%d"
 
-  # And much more! For more information, visit the docs: https://espanso.org/docs/
+  - trigger: "]t"
+    replace: "{{now}}"
+    vars:
+      - name: now
+        type: date
+        params:
+          format: "%Y-%m-%dT%H:%M:%S"
+
+  - trigger: "].d"
+    replace: "{{now}}"
+    vars:
+      - name: now
+        type: date
+        params:
+          format: "%Y.%m.%d"
+
+  # SQL. Expands after a space, which stays after FROM.
+  - trigger: "ssf"
+    replace: "SELECT * FROM"
+    word: true

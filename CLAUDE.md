@@ -53,6 +53,7 @@ function (`keyring "<service>" "<user>"`):
 - `keyring "git" ...` — work gitconfig `includeIf` path conditions
 - `keyring "ado" ...` / `keyring "wt" ...` — Azure DevOps org name (used in the container init MCP setup) and the starting directory for Claude Code agents view in Windows Terminal
 - `keyring "company" "name"` — company name for the work shell-prompt context segment; unlike the others it is read at shell startup in `dot_bashrc.tmpl` and `dot_zshrc.tmpl` via `chezmoi secret keyring get --service=company --user=name ... || true` (only on `work` hosts), so a missing item degrades to empty (→ `Unknown`) rather than aborting apply
+- `keyring "company" "email"` — work email that Espanso's `email` and `upn` triggers expand to (macOS `work` hosts; a missing item aborts apply)
 
 Set one with e.g. `chezmoi secret keyring set --service vscode --user local-settings`.
 Separately, `home/.chezmoiexternal.toml` clones a private repo (`secretfiles`) into
@@ -121,6 +122,13 @@ layers.
 Hammerspoon **2** configs are JavaScript, and its API differs from the Lua-based Hammerspoon 1, so
 check <https://www.hammerspoon.org/2> rather than relying on v1 examples. Only `apps.js.tmpl` is
 templated, to include the hotkeys for the work browser (Island) on `work` hosts.
+
+## macOS text expansion
+
+Espanso's matches are in `home/private_Library/private_Application Support/espanso/match/`. Keep
+`base.yml` untemplated, because Espanso's `{{variable}}` syntax conflicts with chezmoi's. Matches that
+need secrets go in `private_work.yml.tmpl`, which renders empty, and so isn't created, except on
+`work` hosts.
 
 ## Dev containers
 

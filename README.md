@@ -43,11 +43,12 @@ Assumes an Apple Silicon Mac using the default shell, zsh.
    brew install chezmoi git-delta
    brew install --cask git-credential-manager font-caskaydia-cove-nerd-font
    ```
-2. Install VS Code, [lazygit](https://github.com/jesseduffield/lazygit/tree/master#installation), `ccstatusline` for Claude Code's status line, [Rex](https://www.superlogical.com/rex/docs), and the two apps behind the [keyboard shortcuts](#keyboard-shortcuts): [kanata](https://github.com/jtroo/kanata) and [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2).
-3. Store the secrets in the Keychain. The company name is only used in the prompt on work machines:
+2. Install VS Code, [lazygit](https://github.com/jesseduffield/lazygit/tree/master#installation), `ccstatusline` for Claude Code's status line, [Rex](https://www.superlogical.com/rex/docs), and the two apps behind the [keyboard shortcuts](#keyboard-shortcuts): [kanata](https://github.com/jtroo/kanata) and [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2). Also install [Espanso](https://espanso.org) for text expansion, and allow it under System Settings > Privacy & Security > System & App Protection Override.
+3. Store the secrets in the Keychain. The company name and email are only used on work machines, by the prompt and Espanso. The email must be set there before applying:
    ```bash
    chezmoi secret keyring set --service=vscode --user=local-settings
    chezmoi secret keyring set --service=company --user=name
+   chezmoi secret keyring set --service=company --user=email
    ```
 4. Initialize, review, and apply. Choose `native` as the host type:
    ```bash

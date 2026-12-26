@@ -1,0 +1,8 @@
+{{ if eq .host.purpose "work" -}}
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  - triggers: ["email", "upn"]
+    replace: {{ keyring "company" "email" | toJson }}
+    word: true
+{{ end -}}
