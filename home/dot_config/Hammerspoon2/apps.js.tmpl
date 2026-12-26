@@ -4,6 +4,7 @@ const { MINIHYPER, REX, runCommand } = require("./common.js")
 
 const FINDER = "com.apple.finder"
 const ISLAND = "io.island.Island"
+const OBSIDIAN = "md.obsidian"
 const SLACK = "com.tinyspeck.slackmacgap"
 const TEXTEDIT = "com.apple.TextEdit"
 const VSCODE = "com.microsoft.VSCode"
@@ -108,6 +109,33 @@ function focusOrCycle(bundleID) {
   target.focus()
 }
 
+async function newNote() {
+  if (!hs.application.matchingBundleID(OBSIDIAN)) {
+    open(NEW_NOTE_URL)
+    return
+  }
+
+  // Open it in the background. Otherwise macOS switches to the Space with Obsidian's main window.
+  const visibleIDs = () => new Set(visibleWindows(OBSIDIAN).map(win => win.id))
+  const findNew = knownIDs => waitFor(
+    () => visibleWindows(OBSIDIAN).find(win => !knownIDs.has(win.id)),
+    NEW_WINDOW_TIMEOUT
+  )
+  const existingIDs = visibleIDs()
+  await open("-g", NEW_NOTE_URL)
+  const newWindow = await findNew(existingIDs)
+  if (!newWindow) {
+    console.warn("Obsidian didn't open a note on this Space")
+    return
+  }
+  const knownIDs = visibleIDs()
+  newWindow.focus()
+
+  // If Obsidian had no windows, that was its main one, and the note's comes next
+  const noteWindow = await findNew(knownIDs)
+  noteWindow?.focus()
+}
+
 
 ////////////////////////////////////////
 // Hotkeys
@@ -128,7 +156,7 @@ bind([], "e", () => openWindow(FINDER))
 // The argument makes TextEdit start with a blank document instead of an Open dialog
 bind([], "7", () => openWindow(TEXTEDIT, undefined,
   ["-NSShowAppCentricOpenPanelInsteadOfUntitledFile", "NO"]))
-bind(["alt"], "n", () => open(NEW_NOTE_URL))
+bind(["alt"], "n", newNote)
 {{- if eq .host.purpose "work" }}
 
 // Work browser
