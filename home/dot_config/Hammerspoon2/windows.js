@@ -1,11 +1,10 @@
 // Moving, resizing, and closing the focused window
 
-const { MINIHYPER, REX, runCommand } = require("./common.js")
+const { MINIHYPER } = require("./common.js")
 
 const MOVE_STEP = 100
 const RESIZE_FACTOR = 1.1
 const UNMAXIMIZED_SCALE = 0.75  // when there's no earlier size to restore
-const CLOSE_WINDOW = { menu: ["File", "Close Window"], shortcut: [["cmd", "shift"], "w"] }
 
 hs.window.animationDuration = 0
 
@@ -72,9 +71,9 @@ function toggleMaximize(win) {
 }
 
 function close(win) {
-  // Rex can report its close button as disabled
-  if (win.application?.bundleID === REX) runCommand(win.application, CLOSE_WINDOW)
-  else win.close()
+  // Prefer the menu, because the close button only closes the tab in some apps, such as Obsidian and
+  // Finder, and Rex can report it as disabled
+  if (!win.application?.selectMenuItemByPath(["File", "Close Window"])) win.close()
 }
 
 
