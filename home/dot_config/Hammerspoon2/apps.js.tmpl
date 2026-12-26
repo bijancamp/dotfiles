@@ -23,6 +23,10 @@ const NEW_INCOGNITO_WINDOW = {
 
 const NEW_WINDOW_TIMEOUT = 2  // seconds
 
+// Creates a note in the Landing folder of the Main vault, in its own window. Ending `file` with a
+// slash makes Obsidian name the note "Untitled", "Untitled 1", and so on.
+const NEW_NOTE_URL = "obsidian://new?vault=Main&file=Landing%2F&paneType=window"
+
 
 ////////////////////////////////////////
 // Helpers
@@ -48,15 +52,19 @@ function visibleWindows(bundleID) {
     .filter(win => win.isStandard && win.application?.bundleID === bundleID)
 }
 
+async function open(...args) {
+  try {
+    await hs.task.runAsync("/usr/bin/open", args)
+  } catch (err) {
+    console.error(`Couldn't open ${args.join(" ")}: ${err.message}`)
+  }
+}
+
 // Launch an app, or do the same as clicking its Dock icon if it's already running. `args` only
 // apply when launching.
 async function launch(bundleID, args = []) {
   const appArgs = args.length > 0 ? ["--args", ...args] : []
-  try {
-    await hs.task.runAsync("/usr/bin/open", ["-b", bundleID, ...appArgs])
-  } catch (err) {
-    console.error(`Couldn't launch ${bundleID}: ${err.message}`)
-  }
+  await open("-b", bundleID, ...appArgs)
 }
 
 // Open a new window on the current Space, launching the app if necessary
@@ -120,6 +128,7 @@ bind([], "e", () => openWindow(FINDER))
 // The argument makes TextEdit start with a blank document instead of an Open dialog
 bind([], "7", () => openWindow(TEXTEDIT, undefined,
   ["-NSShowAppCentricOpenPanelInsteadOfUntitledFile", "NO"]))
+bind(["alt"], "n", () => open(NEW_NOTE_URL))
 {{- if eq .host.purpose "work" }}
 
 // Work browser
