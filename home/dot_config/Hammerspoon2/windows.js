@@ -3,8 +3,8 @@
 const { MINIHYPER, REX, runCommand } = require("./common.js")
 
 const MOVE_STEP = 100
-const GROW = 1.33
-const SHRINK = 0.75
+const RESIZE_FACTOR = 1.1
+const UNMAXIMIZED_SCALE = 0.75  // when there's no earlier size to restore
 const CLOSE_WINDOW = { menu: ["File", "Close Window"], shortcut: [["cmd", "shift"], "w"] }
 
 hs.window.animationDuration = 0
@@ -36,6 +36,17 @@ function scale(win, factor) {
   const x = Math.round(frame.x + (frame.w - w) / 2)
   const y = Math.round(frame.y + (frame.h - h) / 2)
   win.frame = new HSRect(x, y, w, h).fit(bounds)
+
+  // Apps have a minimum size. Once a window reaches it, keep it in place, or holding the key would
+  // push it across the screen.
+  if (factor < 1) {
+    const result = win.frame
+    const stuckW = result.w === frame.w
+    const stuckH = result.h === frame.h
+    if (stuckW || stuckH) {
+      win.position = new HSPoint(stuckW ? frame.x : result.x, stuckH ? frame.y : result.y)
+    }
+  }
 }
 
 // Allows for apps that only resize in steps, such as terminals
@@ -57,7 +68,7 @@ function toggleMaximize(win) {
   const previousFrame = framesBeforeMaximize.get(win.id)
   framesBeforeMaximize.delete(win.id)
   if (previousFrame) win.frame = previousFrame
-  else scale(win, SHRINK)
+  else scale(win, UNMAXIMIZED_SCALE)
 }
 
 function close(win) {
@@ -81,8 +92,8 @@ bind(["alt"], "x", toggleMaximize)
 bind(["alt"], "n", win => win.minimize())
 bind(["alt"], "w", close)
 
-bind([...MINIHYPER, "alt"], "=", win => scale(win, GROW))
-bind([...MINIHYPER, "alt"], "-", win => scale(win, SHRINK))
+bind([...MINIHYPER, "alt"], "=", win => scale(win, RESIZE_FACTOR), { repeat: true })
+bind([...MINIHYPER, "alt"], "-", win => scale(win, 1 / RESIZE_FACTOR), { repeat: true })
 
 // Move to the monitor on that side, or wrap around if there isn't one
 bind([...MINIHYPER, "alt"], "l", win => win.moveToScreen(win.screen.toEast() ?? win.screen.next()))
