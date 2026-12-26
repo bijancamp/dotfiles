@@ -1,0 +1,50 @@
+;; ==========================================
+;; Kanata Configuration - macOS
+;; ==========================================
+
+(defcfg
+  process-unmapped-keys yes
+  tap-hold-require-prior-idle 100
+)
+
+;; Timing configuration (milliseconds)
+(defvar
+  tap-time  200
+  hold-time 200
+)
+
+;; Physical keys to remap
+(defsrc
+  esc   caps  lctl   spc     fn
+
+  f1    f2    f3     f4      f5    f6
+  f7    f8    f9     f10     f11   f12
+)
+
+;; Default key mappings
+(deflayer base
+  caps  esc   @hyper @space  @fn
+
+  f1    f2    f3     f4      f5    f6
+  f7    f8    f9     f10     f11   f12
+)
+
+;; macOS special functions while holding Fn
+(deflayer media
+  _      _     _     _       _
+
+  brdown brup  mctl  sls     dtn   dnd
+  prev   pp    next  mute    vold  volu
+)
+
+;; Custom key behaviors
+(defalias
+  ;; Hyper: Control + Option + Shift + Command
+  hyper (multi lctl lalt lsft lmet)
+
+  ;; Space when tapped, Control when held
+  space (tap-hold-release $tap-time $hold-time spc lctl)
+
+  ;; Globe when tapped, media layer when held
+  fn (tap-hold-press $tap-time $hold-time fn (layer-while-held media))
+)
