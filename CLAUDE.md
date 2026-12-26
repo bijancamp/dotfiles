@@ -103,7 +103,7 @@ completion, key bindings, and shell integrations are defined separately in each 
 
 `~/.bash_profile` simply sources `~/.bashrc`. Between the bashrc and the shared partial, Bash gets: a git-aware colored prompt whose context segment
 is computed from `.host.purpose` (and, on work hosts, the `keyring "company" "name"` value), a large family of `g*` git aliases (run `g?`
-for a formatted, colorized listing), the chezmoi apply-and-reload wrapper functions, and
+for a formatted, colorized listing), the chezmoi apply-and-reload wrapper functions (`ch?`, `cd?`, and `cl?` list those alias families the same way), and
 OS/purpose-gated sections — Windows work machines get `build`/`rebuild` MSBuild helpers
 (`build_closest` walks up to the nearest buildable dir), and the `container` branch's
 `chezmoi-init-for-containers` installs Claude Code MCP servers. It also sources

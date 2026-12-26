@@ -119,8 +119,10 @@ alias gf="git fetch"
 alias gr="git restore"
 alias grs="git restore --staged"
 
-# Prints all Git aliases
-git_aliases() {
+# Prints all aliases that start with a prefix and mention a command. Functions can be
+# listed too by passing them as extra entries; text after " # " is shown as a comment.
+# Usage: print_aliases <alias prefix> <command> [<name>=<value>[ # <comment>]...]
+print_aliases() {
   {{ if eq .shell "zsh" -}}
   setopt local_options ksh_arrays  # index arrays from 0, like Bash
   {{ end -}}
@@ -130,6 +132,11 @@ git_aliases() {
   local BRIGHT_BLUE="\033[1;34m"
   local RESET="\033[0m"
 
+  local prefix="$1"
+  local cmd="$2"
+  shift 2
+  local quote="'"
+  local escaped_quote="'\\''"
   local -a names values
   local max=0
 
@@ -139,50 +146,73 @@ git_aliases() {
     local value="${line#*=}"  # after '='
     value="${value#\'}"       # strip leading quote
     value="${value%\'}"       # strip trailing quote
+    value="${value//"$escaped_quote"/$quote}"
+    [[ "$value" == *"$cmd"* ]] || continue
     names+=("$name")
     values+=("$value")
     (( ${#name} > max )) && max=${#name}
-  done < <(alias{{ if eq .shell "zsh" }} -L{{ end }} | grep -E '^alias g[[:alpha:]]*=' | sort)
+  done < <(
+    {
+      alias{{ if eq .shell "zsh" }} -L{{ end }} | grep -E "^alias ${prefix}[[:alpha:]]*="
+      (( $# > 0 )) && printf "alias %s\n" "$@"
+    } | sort
+  )
 
   local count=${#names[@]}
   local i
   for (( i=0; i<count; i++ )); do
     local name="${names[i]}"
     local value="${values[i]}"
-    # Print name with padding so that 'git' starts in same column
-    local pad=$(( max - ${#name} + 1 ))
-
-    if [[ "$value" == git ]]; then
-      printf "%b:%*s" "${BRIGHT_BLUE}${name}${RESET}" $pad ""
-      printf "%b" "${BRIGHT_YELLOW}git${RESET}"
-      printf "\n"
-    elif [[ "$value" == git* ]]; then
-      printf "%b:%*s" "${BRIGHT_BLUE}${name}${RESET}" $pad ""
-
-      local remainder="${value#git }"
-      local gitcmd="${remainder%% *}"
-      local opts=""
-
-      if [[ "$remainder" != "$gitcmd" ]]; then
-        opts="${remainder#"$gitcmd" }"
-      fi
-
-      printf "%b %b" "${BRIGHT_YELLOW}git${RESET}" "${RED}${gitcmd}${RESET}"
-
-      if [[ -n "$opts" ]]; then
-        # Trim leading whitespace just in case
-        opts="${opts#${opts%%[![:space:]]*}}"
-        printf " %b" "${BLUE}${opts}${RESET}"
-      fi
-
-      printf "\n"
+    local comment=""
+    if [[ "$value" == *" # "* ]]; then
+      comment="${value#*" # "}"
+      value="${value%%" # "*}"
     fi
+
+    # Print name with padding so that commands start in same column
+    local pad=$(( max - ${#name} + 1 ))
+    printf "%b:%*s" "${BRIGHT_BLUE}${name}${RESET}" $pad ""
+
+    # Color each command in a chain (a && b) separately
+    while [[ -n "$value" ]]; do
+      local segment="${value%%" && "*}"
+      local separator=""
+      if [[ "$segment" == "$value" ]]; then
+        value=""
+      else
+        value="${value#*" && "}"
+        separator=" && "
+      fi
+
+      local executable="${segment%% *}"
+      local args="${segment#"$executable"}"
+      args="${args# }"
+      local subcommand=""
+
+      # The first argument is a subcommand unless it's an option
+      if [[ -n "$args" && "$args" != -* ]]; then
+        subcommand="${args%% *}"
+        args="${args#"$subcommand"}"
+        args="${args# }"
+      fi
+
+      printf "%b" "${BRIGHT_YELLOW}${executable}${RESET}"
+      [[ -n "$subcommand" ]] && printf " %b" "${RED}${subcommand}${RESET}"
+      [[ -n "$args" ]] && printf " %b" "${BLUE}${args}${RESET}"
+      printf "%s" "$separator"
+    done
+
+    [[ -n "$comment" ]] && printf " (%s)" "$comment"
+    printf "\n"
   done
 }
 
-# Git: Alias help
-# (the name is quoted because zsh would otherwise treat ? as a glob)
-alias 'g?'='git_aliases | less -R'
+# Alias help
+# (the names are quoted because zsh would otherwise treat ? as a glob)
+alias 'cd?'='print_aliases cd cd | less -R'
+alias 'ch?'='print_aliases ch chezmoi | less -R'
+alias 'cl?'='print_aliases cl claude "cl=claude # in the sandbox unless in a Git repo" | less -R'
+alias 'g?'='print_aliases g git | less -R'
 
 # chezmoi
 alias ch="chezmoi"
