@@ -1,9 +1,7 @@
 {{ if eq .host.purpose "work" -}}
 # yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
 
-# Expand on Tab, so that typing the word "email" normally does nothing
 matches:
-  - triggers: ["email\t", "upn\t"]
+  - triggers: ["]e", "]u"]
     replace: {{ keyring "company" "email" | toJson }}
-    left_word: true
 {{ end -}}
