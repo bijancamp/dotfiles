@@ -1,6 +1,10 @@
 // Comparing the last two copied texts in Beyond Compare, like its Clipboard Compare on Windows
 
+const { openWindow } = require("./apps.js")
 const { MINIHYPER } = require("./common.js")
+
+const BEYOND_COMPARE = "com.ScooterSoftware.BeyondCompare"
+const NEW_WINDOW = { menu: ["Session", "New Window"], shortcut: [["cmd"], "n"] }
 
 // Installed by Beyond Compare > Install Command Line Tools. Unlike bcompare, it waits until the
 // comparison is closed.
@@ -48,6 +52,12 @@ async function compare() {
   try {
     files.push(writeTempFile("clipboard-previous", previous))
     files.push(writeTempFile("clipboard-current", current))
+
+    // Beyond Compare adds the comparison to a window it already has, so give it a new one here. If
+    // it isn't running, bcomp opens it.
+    if (hs.application.matchingBundleID(BEYOND_COMPARE)) {
+      await openWindow(BEYOND_COMPARE, NEW_WINDOW)
+    }
     await hs.task.runAsync(BCOMP, [
       "-fv=Text Compare", "-title1=Previous", "-title2=Current", ...files.map(file => file.path),
     ])
