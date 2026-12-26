@@ -44,7 +44,7 @@ Assumes an Apple Silicon Mac using the default shell, zsh.
    brew install --cask git-credential-manager font-caskaydia-cove-nerd-font
    ```
 2. Install VS Code, [lazygit](https://github.com/jesseduffield/lazygit/tree/master#installation), `ccstatusline` for Claude Code's status line, [Rex](https://www.superlogical.com/rex/docs), and the two apps behind the [keyboard shortcuts](#keyboard-shortcuts): [kanata](https://github.com/jtroo/kanata) and [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2).
-3. Store the secrets in the Keychain. The company name is only used in the prompt on work machines. For the OneNote URL, right-click the Quick Notes section in OneNote, copy its link, and paste it unchanged:
+3. Store the secrets in the Keychain. The company name is only used in the prompt on work machines. For the OneNote URL, right-click the Quick Notes section in OneNote and copy its link. `pbpaste` may show both an `https:` and an `onenote:` link; store only the `onenote:` one, unchanged:
    ```bash
    chezmoi secret keyring set --service=vscode --user=local-settings
    chezmoi secret keyring set --service=company --user=name
@@ -68,7 +68,7 @@ Machine-local additions go in `~/.zsh_aliases_additional` and `~/.zshrc_local_en
 kanata (`~/.config/kanata`) remaps individual keys, and Hammerspoon 2 (`~/.config/Hammerspoon2`) handles the hotkeys for text navigation, apps, and windows. Many of them use MiniHyper, which is the physical Left Ctrl key sending Ctrl+Cmd.
 
 They need some settings that chezmoi doesn't manage:
-- **System Settings > Privacy & Security > Accessibility**: allow Hammerspoon 2.
+- **Hammerspoon 2 > Settings**: turn on "Launch at login". In the permissions tab, request Accessibility and Event Posting. macOS 27.3 and later list both under System Settings > Privacy & Security > System & App Protection Override. Reopen Hammerspoon 2 after allowing them.
 - **System Settings > Keyboard > Keyboard Shortcuts > Accessibility**: turn off "Invert colors" and "Contrast", which use the same keys as `MiniHyper-Option-8`, `,` and `.`.
 - **Rex > Settings > Terminal > Keyboard**: make the Option key send Alt, so that `Option-f`, `Option-b` and `Option-d` work in the shell.
 
