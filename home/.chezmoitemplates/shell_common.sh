@@ -46,13 +46,27 @@ export EDITOR="code --wait"
 #############
 
 # Change directory
+alias cdch="cd '{{ .chezmoi.workingTree }}'"
 alias cdr="cd {{ $repos }}"
 alias cdrs="cd {{ $sandbox }}"
-alias cdch="cd '{{ .chezmoi.workingTree }}'"
+
+# chezmoi
+alias ch="chezmoi"
+alias cha="chezmoi-apply-reload-shell-config --verbose"
+alias chadd="chezmoi add"
+alias chcd="chezmoi cd"
+alias chd="chezmoi diff"
+alias che="chezmoi-edit-reload-shell-config"
+alias chi="chezmoi init --verbose"
+alias chia="chezmoi-init-apply-reload-shell-config --verbose"
+alias chiaf="chezmoi-init-apply-reload-shell-config --force --verbose"
+alias chm="chezmoi merge"
+alias chma="chezmoi merge-all"
+alias chu="chezmoi-update-reload-shell-config --verbose"
 
 # Claude Code
-alias cls="cd {{ $sandbox }} && claude"
 alias clch="cd '{{ .chezmoi.workingTree }}' && claude"
+alias cls="cd {{ $sandbox }} && claude"
 
 # Git: General
 alias g="git"
@@ -118,6 +132,9 @@ alias gf="git fetch"
 # Git: Restore
 alias gr="git restore"
 alias grs="git restore --staged"
+
+# lazygit
+alias lg="lazygit"
 
 # Prints all aliases that start with a prefix and mention a command. Functions can be
 # listed too by passing them as extra entries; text after " # " is shown as a comment.
@@ -219,23 +236,6 @@ alias 'cd?'='print_aliases cd cd | less -R'
 alias 'ch?'='print_aliases ch chezmoi | less -R'
 alias 'cl?'='print_aliases cl claude "cl=claude # in the sandbox unless in a Git repo" | less -R'
 alias 'g?'='print_aliases g git | less -R'
-
-# chezmoi
-alias ch="chezmoi"
-alias cha="chezmoi-apply-reload-shell-config --verbose"
-alias chadd="chezmoi add"
-alias chcd="chezmoi cd"
-alias chd="chezmoi diff"
-alias che="chezmoi-edit-reload-shell-config"
-alias chi="chezmoi init --verbose"
-alias chia="chezmoi-init-apply-reload-shell-config --verbose"
-alias chiaf="chezmoi-init-apply-reload-shell-config --force --verbose"
-alias chm="chezmoi merge"
-alias chma="chezmoi merge-all"
-alias chu="chezmoi-update-reload-shell-config --verbose"
-
-# lazygit
-alias lg="lazygit"
 
 
 ###############
