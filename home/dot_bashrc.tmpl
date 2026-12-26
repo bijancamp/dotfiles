@@ -177,17 +177,7 @@ chezmoi-init-for-containers() {
 # Needed in Windows Terminal to ensure history is saved
 [[ -n "$WT_SESSION" ]] && PROMPT_COMMAND='history -a'
 
-{{ if eq .host.purpose "personal" }}
-
-alias cdr="cd /c/Repos"
-alias cdrs="cd /c/Repos/Local/claude-code-sandbox"
-alias cls="cd /c/Repos/Local/claude-code-sandbox && claude"
-
-{{ else }}
-
-alias cdr="cd /r/dev"
-alias cdrs="cd /r/dev/local/claude-code-sandbox"
-alias cls="cd /r/dev/local/claude-code-sandbox && claude"
+{{ if ne .host.purpose "personal" }}
 
 alias build="build_closest -verbosity:minimal -clp:errorsonly"
 alias rebuild="build_closest -t:rebuild -verbosity:minimal -clp:errorsonly"
@@ -235,19 +225,6 @@ directory_buildable () {
 }
 
 {{ end }}
-{{ end }}
-
-
-{{ if eq .chezmoi.os "linux" }}
-
-##################
-## Linux-Only ##
-##################
-
-alias cdr="cd ~/repos"
-alias cdrs="cd ~/repos/local/claude-code-sandbox"
-alias cls="cd ~/repos/local/claude-code-sandbox && claude"
-
 {{ end }}
 
 

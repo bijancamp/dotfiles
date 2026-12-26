@@ -2,6 +2,14 @@
 Shell configuration shared by ~/.bashrc and ~/.zshrc. Everything here must work in both shells.
 Expects the usual chezmoi data plus "shell" ("bash" or "zsh").
 */ -}}
+{{- $repos := "~/repos" -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $repos = "~/Repos" -}}
+{{- else if eq .chezmoi.os "windows" -}}
+{{-   $repos = ternary "/c/Repos" "/r/dev" (eq .host.purpose "personal") -}}
+{{- end -}}
+{{- /* "Local" is capitalized wherever "Repos" is */ -}}
+{{- $sandbox := printf "%s/%s/claude-code-sandbox" $repos (ternary "Local" "local" (hasSuffix "Repos" $repos)) -}}
 ###########################
 ## Environment Variables ##
 ###########################
@@ -36,6 +44,15 @@ export EDITOR="code --wait"
 #############
 ## Aliases ##
 #############
+
+# Change directory
+alias cdr="cd {{ $repos }}"
+alias cdrs="cd {{ $sandbox }}"
+alias cdch="chezmoi cd"
+
+# Claude Code
+alias cls="cd {{ $sandbox }} && claude"
+alias clch="chezmoi cd && claude"
 
 # Git: General
 alias g="git"
@@ -222,12 +239,7 @@ chezmoi-edit-reload-shell-config() {
 
 cl() {
   local claude_code_sandbox
-
-  {{ if eq .chezmoi.os "windows" -}}
-  claude_code_sandbox="{{ if eq .host.purpose "work" }}/r/dev/local/claude-code-sandbox{{ else }}/c/Repos/Local/claude-code-sandbox{{ end }}"
-  {{ else if (eq .chezmoi.os "linux" "darwin") -}}
-  claude_code_sandbox="$HOME/{{ if eq .chezmoi.os "darwin" }}Repos/Local{{ else }}repos/local{{ end }}/claude-code-sandbox"
-  {{ end -}}
+  claude_code_sandbox={{ $sandbox }}
 
   # Check if -p or --print was provided
   for arg in "$@"; do
