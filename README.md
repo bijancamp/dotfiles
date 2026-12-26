@@ -43,11 +43,12 @@ Assumes an Apple Silicon Mac using the default shell, zsh.
    brew install chezmoi git-delta
    brew install --cask git-credential-manager font-caskaydia-cove-nerd-font
    ```
-2. Install VS Code, [lazygit](https://github.com/jesseduffield/lazygit/tree/master#installation), and `ccstatusline` for Claude Code's status line.
-3. Store the secrets in the Keychain. The company name is only used in the prompt on work machines:
+2. Install VS Code, [lazygit](https://github.com/jesseduffield/lazygit/tree/master#installation), `ccstatusline` for Claude Code's status line, [Rex](https://www.superlogical.com/rex/docs), and the two apps behind the [keyboard shortcuts](#keyboard-shortcuts): [kanata](https://github.com/jtroo/kanata) and [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2).
+3. Store the secrets in the Keychain. The company name is only used in the prompt on work machines. For the OneNote URL, right-click the Quick Notes section in OneNote, copy its link, and paste it unchanged:
    ```bash
    chezmoi secret keyring set --service=vscode --user=local-settings
    chezmoi secret keyring set --service=company --user=name
+   chezmoi secret keyring set --service=onenote --user=quick-notes-url
    ```
 4. Initialize, review, and apply. Choose `native` as the host type:
    ```bash
@@ -61,6 +62,17 @@ repos under `~/Repos/GH/bijancamp/`. If a clone picks the wrong account, put the
 `https://bijancamp@github.com/...`.
 
 Machine-local additions go in `~/.zsh_aliases_additional` and `~/.zshrc_local_end`.
+
+### Keyboard Shortcuts
+
+kanata (`~/.config/kanata`) remaps individual keys, and Hammerspoon 2 (`~/.config/Hammerspoon2`) handles the hotkeys for text navigation, apps, and windows. Many of them use MiniHyper, which is the physical Left Ctrl key sending Ctrl+Cmd.
+
+They need some settings that chezmoi doesn't manage:
+- **System Settings > Privacy & Security > Accessibility**: allow Hammerspoon 2.
+- **System Settings > Keyboard > Keyboard Shortcuts > Accessibility**: turn off "Invert colors" and "Contrast", which use the same keys as `MiniHyper-Option-8`, `,` and `.`.
+- **Rex > Settings > Terminal > Keyboard**: make the Option key send Alt, so that `Option-f`, `Option-b` and `Option-d` work in the shell.
+
+After changing either config, check it with `kanata --check --cfg ~/.config/kanata/kanata.kbd`, or choose "Reload Config" from Hammerspoon's menu bar icon.
 
 ## Dev Container Setup
 

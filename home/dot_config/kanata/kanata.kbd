@@ -15,32 +15,33 @@
 
 ;; Physical keys to remap
 (defsrc
-  esc   caps  lctl   spc     fn
+  esc   caps  lctl        spc     fn
 
-  f1    f2    f3     f4      f5    f6
-  f7    f8    f9     f10     f11   f12
+  f1    f2    f3          f4      f5    f6
+  f7    f8    f9          f10     f11   f12
 )
 
 ;; Default key mappings
 (deflayer base
-  caps  esc   @hyper @space  @fn
+  caps  esc   @minihyper  @space  @fn
 
-  f1    f2    f3     f4      f5    f6
-  f7    f8    f9     f10     f11   f12
+  f1    f2    f3          f4      f5    f6
+  f7    f8    f9          f10     f11   f12
 )
 
 ;; macOS special functions while holding Fn
 (deflayer media
-  _      _     _     _       _
+  _      _     _          _       _
 
-  brdown brup  mctl  sls     dtn   dnd
-  prev   pp    next  mute    vold  volu
+  brdown brup  mctl       sls     dtn   dnd
+  prev   pp    next       mute    vold  volu
 )
 
 ;; Custom key behaviors
 (defalias
-  ;; Hyper: Control + Option + Shift + Command
-  hyper (multi lctl lalt lsft lmet)
+  ;; MiniHyper: Control + Command. Leaves Option and Shift free to combine with it. Used by the
+  ;; hotkeys in ~/.config/Hammerspoon2.
+  minihyper (multi lctl lmet)
 
   ;; Space when tapped, Control when held
   space (tap-hold-release $tap-time $hold-time spc lctl)
