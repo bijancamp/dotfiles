@@ -1,20 +1,17 @@
 // Focusing, cycling through, and opening app windows
 
 const { MINIHYPER, REX, runCommand } = require("./common.js")
-const { quickNotesURL } = require("./secrets.json")
 
-const CHROME = "com.google.Chrome"
 const FINDER = "com.apple.finder"
-const ONENOTE = "com.microsoft.onenote.mac"
+const ISLAND = "io.island.Island"
 const SLACK = "com.tinyspeck.slackmacgap"
 const TEXTEDIT = "com.apple.TextEdit"
 const VSCODE = "com.microsoft.VSCode"
 
 // Slack isn't here because it only has one main window
 const NEW_WINDOW = {
-  [CHROME]: { menu: ["File", "New Window"], shortcut: [["cmd"], "n"] },
   [FINDER]: { menu: ["File", "New Finder Window"], shortcut: [["cmd"], "n"] },
-  [ONENOTE]: { menu: ["Window", "New Window"], shortcut: [["ctrl"], "m"] },
+  [ISLAND]: { menu: ["File", "New Window"], shortcut: [["cmd"], "n"] },
   [REX]: { menu: ["File", "New Window"], shortcut: [["cmd", "shift"], "n"] },
   [TEXTEDIT]: { menu: ["File", "New"], shortcut: [["cmd"], "n"] },
   [VSCODE]: { menu: ["File", "New Window"], shortcut: [["cmd", "shift"], "n"] },
@@ -24,10 +21,7 @@ const NEW_INCOGNITO_WINDOW = {
   shortcut: [["cmd", "shift"], "n"],
 }
 
-// Seconds
-const NEW_WINDOW_TIMEOUT = 2
-const LAUNCH_TIMEOUT = 15
-const SECTION_LOAD_DELAY = 0.2  // raise this if OneNote creates quick notes in the wrong section
+const NEW_WINDOW_TIMEOUT = 2  // seconds
 
 
 ////////////////////////////////////////
@@ -70,7 +64,6 @@ async function openWindow(bundleID, command = NEW_WINDOW[bundleID], launchArgs =
   const app = hs.application.matchingBundleID(bundleID)
   if (!app) {
     await launch(bundleID, launchArgs)
-    await waitFor(() => visibleWindows(bundleID).length > 0, LAUNCH_TIMEOUT)
     return
   }
 
@@ -107,23 +100,6 @@ function focusOrCycle(bundleID) {
   target.focus()
 }
 
-// OneNote for Mac has no quick notes, so add a page to the Quick Notes section in a new window
-async function newQuickNote() {
-  await openWindow(ONENOTE)
-
-  // OneNote only opens the links it copies if they have slashes after the scheme
-  const url = quickNotesURL.replace(/^onenote:(?!\/\/)/, "onenote://")
-  const opened = hs.urlevent.openURL(url)
-  const isActive = () => hs.application.matchingBundleID(ONENOTE)?.isActive
-  if (!opened || !await waitFor(isActive, NEW_WINDOW_TIMEOUT)) {
-    console.error("Couldn't open the Quick Notes section in OneNote")
-    return
-  }
-
-  await delay(SECTION_LOAD_DELAY)
-  hs.eventtap.keyStroke(["cmd"], "n")
-}
-
 
 ////////////////////////////////////////
 // Hotkeys
@@ -133,19 +109,21 @@ function bind(extraMods, key, action) {
 }
 
 // Focus, or cycle through windows if already focused
-bind([], "[", () => focusOrCycle(CHROME))
 bind([], "8", () => focusOrCycle(VSCODE))
 bind([], "k", () => focusOrCycle(SLACK))
 bind([], ";", () => focusOrCycle(REX))
 
 // New window
-bind(["alt"], "[", () => openWindow(CHROME))
-bind(["alt", "shift"], "[", () => openWindow(CHROME, NEW_INCOGNITO_WINDOW, ["--incognito"]))
 bind(["alt"], "8", () => openWindow(VSCODE))
 bind(["alt"], ";", () => openWindow(REX))
 bind([], "e", () => openWindow(FINDER))
 // The argument makes TextEdit start with a blank document instead of an Open dialog
 bind([], "7", () => openWindow(TEXTEDIT, undefined,
   ["-NSShowAppCentricOpenPanelInsteadOfUntitledFile", "NO"]))
+{{- if eq .host.purpose "work" }}
 
-bind(["alt"], "n", newQuickNote)
+// Work browser
+bind([], "[", () => focusOrCycle(ISLAND))
+bind(["alt"], "[", () => openWindow(ISLAND))
+bind(["alt", "shift"], "[", () => openWindow(ISLAND, NEW_INCOGNITO_WINDOW, ["--incognito"]))
+{{- end }}

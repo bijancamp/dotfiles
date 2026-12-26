@@ -25,7 +25,7 @@ chezmoi derives each target path and its attributes from the source filename:
 - `*.tmpl` → rendered as a Go text/template, suffix stripped (`dot_gitconfig.tmpl` → `~/.gitconfig`)
 - `empty_dot_hushlogin` → `~/.hushlogin`, kept even though zero-length (`empty_` permits empty files)
 - `AppData/...` mirrors the Windows `%LOCALAPPDATA%`/`%APPDATA%` tree verbatim (Windows Terminal, VS Code, lazygit, TouchCursor)
-- `private_Library/private_Application Support/...` mirrors `~/Library/Application Support` on macOS (VS Code); `private_` keeps the directories at mode 0700 (and files, such as Hammerspoon's `private_secrets.json.tmpl`, at 0600)
+- `private_Library/private_Application Support/...` mirrors `~/Library/Application Support` on macOS (VS Code); `private_` keeps the directories at mode 0700
 - `.chezmoitemplates/` holds shared partials included via `{{ template "name" . }}` (used by the lazygit configs, the VS Code settings, and the shell config shared by Bash and zsh)
 
 Renaming a source file relocates where it lands. Never rename without understanding the mapping.
@@ -53,7 +53,6 @@ function (`keyring "<service>" "<user>"`):
 - `keyring "git" ...` — work gitconfig `includeIf` path conditions
 - `keyring "ado" ...` / `keyring "wt" ...` — Azure DevOps org name (used in the container init MCP setup) and the starting directory for Claude Code agents view in Windows Terminal
 - `keyring "company" "name"` — company name for the work shell-prompt context segment; unlike the others it is read at shell startup in `dot_bashrc.tmpl` and `dot_zshrc.tmpl` via `chezmoi secret keyring get --service=company --user=name ... || true` (only on `work` hosts), so a missing item degrades to empty (→ `Unknown`) rather than aborting apply
-- `keyring "onenote" "quick-notes-url"` — link to the OneNote section that Hammerspoon's quick note hotkey adds pages to (macOS; a missing item aborts apply)
 
 Set one with e.g. `chezmoi secret keyring set --service vscode --user local-settings`.
 Separately, `home/.chezmoiexternal.toml` clones a private repo (`secretfiles`) into
@@ -120,8 +119,8 @@ These port the Windows setup (TouchCursor, PowerToys Keyboard Manager, and AutoH
 layers.
 
 Hammerspoon **2** configs are JavaScript, and its API differs from the Lua-based Hammerspoon 1, so
-check <https://www.hammerspoon.org/2> rather than relying on v1 examples. The JS files aren't
-templates; `secrets.json` is the only rendered one, and `apps.js` reads it with `require()`.
+check <https://www.hammerspoon.org/2> rather than relying on v1 examples. Only `apps.js.tmpl` is
+templated, to include the hotkeys for the work browser (Island) on `work` hosts.
 
 ## Dev containers
 

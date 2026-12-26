@@ -1,5 +1,6 @@
 {
     "files.associations": {
+        "*.js.tmpl": "javascript",
         "*.json*": "json",
         "*.toml*": "ini",
         "*.yaml*": "yaml",
