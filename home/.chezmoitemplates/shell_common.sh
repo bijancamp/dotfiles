@@ -170,6 +170,7 @@ alias 'g?'='git_aliases | less -R'
 # chezmoi
 alias ch="chezmoi"
 alias cha="chezmoi-apply-reload-shell-config --verbose"
+alias chadd="chezmoi add"
 alias chcd="chezmoi cd"
 alias chd="chezmoi diff"
 alias che="chezmoi-edit-reload-shell-config"
