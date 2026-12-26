@@ -27,7 +27,8 @@ matches:
       - name: now
         type: date
         params:
-          format: "%Y-%m-%dT%H:%M:%S%:z"
+          format: "%Y-%m-%dT%H:%M:%SZ"
+          tz: "UTC"  # needs Espanso 2.3.0 or later
 
   - trigger: "].d"
     replace: "{{now}}"
