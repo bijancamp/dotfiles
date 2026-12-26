@@ -8,8 +8,12 @@ Expects the usual chezmoi data plus "shell" ("bash" or "zsh").
 {{- else if eq .chezmoi.os "windows" -}}
 {{-   $repos = ternary "/c/Repos" "/r/dev" (eq .host.purpose "personal") -}}
 {{- end -}}
-{{- /* "Local" is capitalized wherever "Repos" is */ -}}
-{{- $sandbox := printf "%s/%s/claude-code-sandbox" $repos (ternary "Local" "local" (hasSuffix "Repos" $repos)) -}}
+{{- /* "GH" and "Local" are capitalized wherever "Repos" is */ -}}
+{{- $capitalized := hasSuffix "Repos" $repos -}}
+{{- $ado := printf "%s/ado" $repos -}}
+{{- $gh := printf "%s/%s" $repos (ternary "GH" "gh" $capitalized) -}}
+{{- $local := printf "%s/%s" $repos (ternary "Local" "local" $capitalized) -}}
+{{- $sandbox := printf "%s/claude-code-sandbox" $local -}}
 ###########################
 ## Environment Variables ##
 ###########################
@@ -48,6 +52,11 @@ export EDITOR="code --wait"
 # Change directory
 alias cdch="cd '{{ .chezmoi.workingTree }}'"
 alias cdr="cd {{ $repos }}"
+{{ if and (eq .chezmoi.os "windows") (eq .host.purpose "work") -}}
+alias cdra="cd {{ $ado }}"
+{{ end -}}
+alias cdrg="cd {{ $gh }}"
+alias cdrl="cd {{ $local }}"
 alias cdrs="cd {{ $sandbox }}"
 
 # chezmoi
