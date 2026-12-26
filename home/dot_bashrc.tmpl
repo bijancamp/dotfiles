@@ -180,10 +180,14 @@ chezmoi-init-for-containers() {
 {{ if eq .host.purpose "personal" }}
 
 alias cdr="cd /c/Repos"
+alias cdrs="cd /c/Repos/Local/claude-code-sandbox"
+alias cls="cd /c/Repos/Local/claude-code-sandbox && claude"
 
 {{ else }}
 
 alias cdr="cd /r/dev"
+alias cdrs="cd /r/dev/local/claude-code-sandbox"
+alias cls="cd /r/dev/local/claude-code-sandbox && claude"
 
 alias build="build_closest -verbosity:minimal -clp:errorsonly"
 alias rebuild="build_closest -t:rebuild -verbosity:minimal -clp:errorsonly"
@@ -241,6 +245,8 @@ directory_buildable () {
 ##################
 
 alias cdr="cd ~/repos"
+alias cdrs="cd ~/repos/local/claude-code-sandbox"
+alias cls="cd ~/repos/local/claude-code-sandbox && claude"
 
 {{ end }}
 
