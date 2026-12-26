@@ -57,7 +57,6 @@ alias cdra="cd {{ $ado }}"
 {{ end -}}
 alias cdrg="cd {{ $gh }}"
 alias cdrl="cd {{ $local }}"
-alias cdrs="cd {{ $sandbox }}"
 
 # chezmoi
 alias ch="chezmoi"
