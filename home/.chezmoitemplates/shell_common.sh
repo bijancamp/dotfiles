@@ -135,8 +135,10 @@ print_aliases() {
   local prefix="$1"
   local cmd="$2"
   shift 2
+  {{ if ne .shell "zsh" -}}
   local quote="'"
   local escaped_quote="'\\''"
+  {{ end -}}
   local -a names values
   local max=0
 
@@ -144,9 +146,13 @@ print_aliases() {
     line="${line#alias }"     # drop leading 'alias '
     local name="${line%%=*}"  # up to '='
     local value="${line#*=}"  # after '='
+    {{ if eq .shell "zsh" -}}
+    value="${(Q)value}"       # remove quoting
+    {{ else -}}
     value="${value#\'}"       # strip leading quote
     value="${value%\'}"       # strip trailing quote
     value="${value//"$escaped_quote"/$quote}"
+    {{ end -}}
     [[ "$value" == *"$cmd"* ]] || continue
     names+=("$name")
     values+=("$value")
