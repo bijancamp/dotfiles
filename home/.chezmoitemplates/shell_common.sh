@@ -78,6 +78,7 @@ alias cls="cd {{ $sandbox }} && claude"
 
 # Git: General
 alias g="git"
+alias gcl="git clone"
 alias gi="git init"
 
 # Git: Add
@@ -95,8 +96,15 @@ alias gl="git log"
 
 # Git: Stash
 alias gst="git stash"
+alias gstl="git stash list"
+alias gstp="git stash pop"
+alias gstu="git stash push --include-untracked"
 
 # Git: Branch/checkout
+alias gb="git branch"
+alias gba="git branch --all"
+alias gbd="git branch -d"
+alias gbD="git branch -D"
 alias gco="git checkout"
 alias gcob="git checkout -b"
 alias gbc="git checkout"
@@ -106,6 +114,7 @@ alias gbR="git branch -m"
 # Git: Merge
 alias gM="git merge"
 alias gMa="git merge --abort"
+alias gMc="git merge --continue"
 
 # Git: Reset
 alias gg="git reset"
@@ -118,21 +127,31 @@ alias gR="git rebase"
 alias gRa="git rebase --abort"
 alias gRc="git rebase --continue"
 alias gRi="git rebase -i"
+alias gRs="git rebase --skip"
 
 # Git: Cherry-pick
 alias gcp="git cherry-pick"
 alias gcpa="git cherry-pick --abort"
 alias gcpc="git cherry-pick --continue"
 
+# Git: Revert
+alias gt="git revert"
+
 # Git: Push, pull, and fetch
 alias gP="git push"
-alias gPf="git push -f"
+alias gPf="git push --force-with-lease"
 alias gp="git pull"
 alias gf="git fetch"
 
 # Git: Restore
 alias gr="git restore"
 alias grs="git restore --staged"
+
+# Git: Worktree
+alias gw="git worktree"
+alias gwa="git worktree add"
+alias gwl="git worktree list"
+alias gwr="git worktree remove"
 
 # lazygit
 alias lg="lazygit"
