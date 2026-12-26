@@ -1,6 +1,9 @@
 // Comparing the last two copied texts in Beyond Compare, like its Clipboard Compare on Windows
 
+const { visibleWindows, waitFor } = require("./apps.js")
 const { MINIHYPER } = require("./common.js")
+
+const BEYOND_COMPARE = "com.ScooterSoftware.BeyondCompare"
 
 // Installed by Beyond Compare > Install Command Line Tools. Unlike bcompare, it waits until the
 // comparison is closed.
@@ -37,6 +40,19 @@ function writeTempFile(prefix, text) {
   return file
 }
 
+// From a full-screen window, Beyond Compare opens a normal one on top, so make that full screen too
+async function matchFullscreen() {
+  const win = hs.window.focusedWindow()
+  if (win?.application?.bundleID !== BEYOND_COMPARE || !win.isFullscreen) return
+
+  const existingIDs = new Set(visibleWindows(BEYOND_COMPARE).map(w => w.id))
+  const newWindow = await waitFor(
+    () => visibleWindows(BEYOND_COMPARE).find(w => !existingIDs.has(w.id)),
+    5
+  )
+  if (newWindow) newWindow.isFullscreen = true
+}
+
 async function compare() {
   capture()  // in case the watcher hasn't noticed the last copy yet
   if (previous === null) {
@@ -48,6 +64,7 @@ async function compare() {
   try {
     files.push(writeTempFile("clipboard-previous", previous))
     files.push(writeTempFile("clipboard-current", current))
+    matchFullscreen()  // not awaited, because bcomp opens the window it waits for
     await hs.task.runAsync(BCOMP, [
       "-fv=Text Compare", "-title1=Previous", "-title2=Current", ...files.map(file => file.path),
     ])
