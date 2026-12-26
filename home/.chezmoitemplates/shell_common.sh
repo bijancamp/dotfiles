@@ -48,11 +48,11 @@ export EDITOR="code --wait"
 # Change directory
 alias cdr="cd {{ $repos }}"
 alias cdrs="cd {{ $sandbox }}"
-alias cdch="chezmoi cd"
+alias cdch="cd '{{ .chezmoi.workingTree }}'"
 
 # Claude Code
 alias cls="cd {{ $sandbox }} && claude"
-alias clch="chezmoi cd && claude"
+alias clch="cd '{{ .chezmoi.workingTree }}' && claude"
 
 # Git: General
 alias g="git"
