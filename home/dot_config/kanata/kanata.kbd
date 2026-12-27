@@ -4,7 +4,7 @@
 
 (defcfg
   process-unmapped-keys yes
-  tap-hold-require-prior-idle 100
+  tap-hold-require-prior-idle 50
 )
 
 ;; Timing configuration (milliseconds)
