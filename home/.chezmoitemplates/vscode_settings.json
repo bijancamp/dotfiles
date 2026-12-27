@@ -66,6 +66,10 @@
     },
     "gitlens.currentLine.enabled": false,
     "github.copilot.nextEditSuggestions.enabled": true,
+    {{ if and (eq .chezmoi.os "darwin") (eq .host.purpose "work") -}}
+    "material-icon-theme.folders.color": "#4b9bdd",
+    "material-icon-theme.saturation": 0.8,
+    {{- end }}
     "plantuml.render": "PlantUMLServer",
     "plantuml.server": "https://www.plantuml.com/plantuml",
     "powershell.promptToUpdatePowerShell": false,
@@ -79,6 +83,10 @@
     "trailing-spaces.highlightCurrentLine": false,
     "window.restoreWindows": "none",
     "window.zoomLevel": 0,
+    {{ if and (eq .chezmoi.os "darwin") (eq .host.purpose "work") -}}
+    "workbench.colorTheme": "GitHub Dark Default",
+    "workbench.iconTheme": "material-icon-theme",
+    {{- end }}
     "workbench.startupEditor": "none",
     {{ keyring "vscode" "local-settings" }}
 }
