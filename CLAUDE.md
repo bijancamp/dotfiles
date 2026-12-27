@@ -121,7 +121,8 @@ layers.
 
 Hammerspoon **2** configs are JavaScript, and its API differs from the Lua-based Hammerspoon 1, so
 check <https://www.hammerspoon.org/2> rather than relying on v1 examples. Only `apps.js.tmpl` is
-templated, to include the hotkeys for the work browser (Island) on `work` hosts.
+templated, to include the hotkeys for the browser on `work` hosts. `BROWSER` in that file sets which
+one (Chrome or Island).
 
 ## macOS text expansion
 

@@ -2,6 +2,7 @@
 
 const { MINIHYPER, REX, runCommand } = require("./common.js")
 
+const CHROME = "com.google.Chrome"
 const FINDER = "com.apple.finder"
 const ISLAND = "io.island.Island"
 const OBSIDIAN = "md.obsidian"
@@ -9,10 +10,13 @@ const SLACK = "com.tinyspeck.slackmacgap"
 const TEXTEDIT = "com.apple.TextEdit"
 const VSCODE = "com.microsoft.VSCode"
 
+// The browser that the hotkeys use: CHROME or ISLAND
+const BROWSER = CHROME
+
 // Slack isn't here because it only has one main window
 const NEW_WINDOW = {
   [FINDER]: { menu: ["File", "New Finder Window"], shortcut: [["cmd"], "n"] },
-  [ISLAND]: { menu: ["File", "New Window"], shortcut: [["cmd"], "n"] },
+  [BROWSER]: { menu: ["File", "New Window"], shortcut: [["cmd"], "n"] },
   [REX]: { menu: ["File", "New Window"], shortcut: [["cmd", "shift"], "n"] },
   [TEXTEDIT]: { menu: ["File", "New"], shortcut: [["cmd"], "n"] },
   [VSCODE]: { menu: ["File", "New Window"], shortcut: [["cmd", "shift"], "n"] },
@@ -162,7 +166,7 @@ bind(["alt"], "n", newNote)
 {{- if eq .host.purpose "work" }}
 
 // Work browser
-bind([], "[", () => focusOrCycle(ISLAND))
-bind(["alt"], "[", () => openWindow(ISLAND))
-bind(["alt", "shift"], "[", () => openWindow(ISLAND, NEW_INCOGNITO_WINDOW, ["--incognito"]))
+bind([], "[", () => focusOrCycle(BROWSER))
+bind(["alt"], "[", () => openWindow(BROWSER))
+bind(["alt", "shift"], "[", () => openWindow(BROWSER, NEW_INCOGNITO_WINDOW, ["--incognito"]))
 {{- end }}
