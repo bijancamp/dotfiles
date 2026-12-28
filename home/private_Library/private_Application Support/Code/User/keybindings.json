@@ -1,7 +1,7 @@
 // Place your key bindings in this file to override the defaults
 [
     {
-        "key": "alt+cmd+.",
+        "key": "ctrl+cmd+.",
         "command": "cursorMove",
         "args": {
             "to": "nextBlankLine",
@@ -10,7 +10,7 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "alt+cmd+,",
+        "key": "ctrl+cmd+,",
         "command": "cursorMove",
         "args": {
             "to": "prevBlankLine",
@@ -19,7 +19,7 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "alt+cmd+shift+.",
+        "key": "ctrl+shift+cmd+.",
         "command": "cursorMove",
         "args": {
             "to": "nextBlankLine",
@@ -28,7 +28,7 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "alt+cmd+shift+,",
+        "key": "ctrl+shift+cmd+,",
         "command": "cursorMove",
         "args": {
             "to": "prevBlankLine",

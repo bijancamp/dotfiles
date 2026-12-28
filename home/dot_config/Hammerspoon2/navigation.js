@@ -1,6 +1,6 @@
 // Moving through and selecting text
 
-const { MINIHYPER, REX } = require("./common.js")
+const { REX } = require("./common.js")
 
 // Make a hotkey send another keystroke, repeating while it's held
 function remap(mods, key, targetMods, targetKey) {
@@ -39,5 +39,5 @@ remap(["alt"], ",", [], "pageup")
 remap(["alt", "shift"], ".", ["shift"], "pagedown")
 remap(["alt", "shift"], ",", ["shift"], "pageup")
 
-remap([...MINIHYPER, "alt"], ".", ["cmd"], "down")  // end of document
-remap([...MINIHYPER, "alt"], ",", ["cmd"], "up")    // start of document
+remap(["cmd", "alt"], ".", ["cmd"], "down")  // end of document
+remap(["cmd", "alt"], ",", ["cmd"], "up")    // start of document
