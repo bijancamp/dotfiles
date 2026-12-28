@@ -1,7 +1,7 @@
 // Place your key bindings in this file to override the defaults
 [
     {
-        "key": "ctrl+alt+.",
+        "key": "alt+cmd+.",
         "command": "cursorMove",
         "args": {
             "to": "nextBlankLine",
@@ -10,7 +10,7 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "ctrl+alt+,",
+        "key": "alt+cmd+,",
         "command": "cursorMove",
         "args": {
             "to": "prevBlankLine",
@@ -19,7 +19,7 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "ctrl+alt+shift+.",
+        "key": "alt+cmd+shift+.",
         "command": "cursorMove",
         "args": {
             "to": "nextBlankLine",
@@ -28,7 +28,7 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "ctrl+alt+shift+,",
+        "key": "alt+cmd+shift+,",
         "command": "cursorMove",
         "args": {
             "to": "prevBlankLine",
@@ -37,81 +37,12 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "ctrl+alt+f",
-        "command": "notebook.formatCell",
-        "when": "editorHasDocumentFormattingProvider && editorTextFocus && inCompositeEditor && notebookEditable && !editorReadonly && activeEditor == 'workbench.editor.notebook'"
-    },
-    {
-        "key": "shift+alt+f",
-        "command": "-notebook.formatCell",
-        "when": "editorHasDocumentFormattingProvider && editorTextFocus && inCompositeEditor && notebookEditable && !editorReadonly && activeEditor == 'workbench.editor.notebook'"
-    },
-    {
-        "key": "ctrl+alt+f",
-        "command": "editor.action.formatDocument",
-        "when": "editorHasDocumentFormattingProvider && editorTextFocus && !editorReadonly && !inCompositeEditor"
-    },
-    {
-        "key": "shift+alt+f",
-        "command": "-editor.action.formatDocument",
-        "when": "editorHasDocumentFormattingProvider && editorTextFocus && !editorReadonly && !inCompositeEditor"
-    },
-    {
-        "key": "ctrl+alt+f",
-        "command": "editor.action.formatDocument.none",
-        "when": "editorTextFocus && !editorHasDocumentFormattingProvider && !editorReadonly"
-    },
-    {
-        "key": "shift+alt+f",
-        "command": "-editor.action.formatDocument.none",
-        "when": "editorTextFocus && !editorHasDocumentFormattingProvider && !editorReadonly"
-    },
-    {
-        "key": "ctrl+alt+f",
-        "command": "notebook.format",
-        "when": "notebookEditable && !editorTextFocus && activeEditor == 'workbench.editor.notebook'"
-    },
-    {
-        "key": "shift+alt+f",
-        "command": "-notebook.format",
-        "when": "notebookEditable && !editorTextFocus && activeEditor == 'workbench.editor.notebook'"
-    },
-    {
-        "key": "ctrl+alt+f",
-        "command": "filesExplorer.findInFolder",
-        "when": "explorerResourceIsFolder && filesExplorerFocus && foldersViewVisible && !inputFocus"
-    },
-    {
-        "key": "shift+alt+f",
-        "command": "-filesExplorer.findInFolder",
-        "when": "explorerResourceIsFolder && filesExplorerFocus && foldersViewVisible && !inputFocus"
-    },
-    {
-        "key": "ctrl+alt+f",
-        "command": "search.action.restrictSearchToFolder",
-        "when": "folderMatchWithResourceFocus && searchViewletVisible"
-    },
-    {
-        "key": "shift+alt+f",
-        "command": "-search.action.restrictSearchToFolder",
-        "when": "folderMatchWithResourceFocus && searchViewletVisible"
-    },
-    {
-        "key": "ctrl+alt+l",
-        "command": "claude-vscode.sidebar.open"
-    },
-    {
-        "key": "ctrl+;",
+        "key": "cmd+;",
         "command": "workbench.action.terminal.toggleTerminal",
         "when": "terminal.active"
     },
     {
-        "key": "ctrl+`",
-        "command": "-workbench.action.terminal.toggleTerminal",
-        "when": "terminal.active"
-    },
-    {
-        "key": "ctrl+alt+;",
+        "key": "alt+cmd+;",
         "command": "workbench.action.terminal.newInActiveWorkspace"
     }
 ]
